@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-blue: #4169E1;
+  --color-midnight-navy: #0B132B;
+  --color-electric-blue: #7395FF;
+  --color-ice-white: #F4F7FC;
+  --color-pure-white: #FFFFFF;
+  --color-slate-grey: #64748B;
+  --color-accent-orange: #F97316;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --font-space-grotesk: "Space Grotesk";
+  --font-manrope: "Manrope";
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  color: #0B132B;
+  background-color: #FFFFFF;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Subtle dot-grid and wave background utilities matching the clean royal-blue aesthetic */
+.bg-subtle-grid {
+  background-image: radial-gradient(rgba(65, 105, 225, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.shadow-soft {
+  box-shadow: 0 12px 40px -12px rgba(11, 19, 43, 0.08), 0 4px 16px -4px rgba(65, 105, 225, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 20px 48px -12px rgba(65, 105, 225, 0.16), 0 8px 20px -6px rgba(11, 19, 43, 0.08);
+}
