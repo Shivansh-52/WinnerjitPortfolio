@@ -33,6 +33,7 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 
 function initSchema(db: DatabaseSync) {
   db.exec(`
+    PRAGMA busy_timeout = 5000;
     PRAGMA journal_mode = WAL;
 
     CREATE TABLE IF NOT EXISTS admin_users (
@@ -159,7 +160,7 @@ function seedInitialData(db: DatabaseSync) {
     ).toLowerCase();
     const password = process.env.ADMIN_PASSWORD || "Winnerjit@Admin2026";
     db.prepare(
-      "INSERT INTO admin_users (email, password_hash, name, created_at) VALUES (?, ?, ?, ?)"
+      "INSERT OR IGNORE INTO admin_users (email, password_hash, name, created_at) VALUES (?, ?, ?, ?)"
     ).run(email, hashPassword(password), "Winnerjit Singh Rathor", now);
   }
 
@@ -170,7 +171,7 @@ function seedInitialData(db: DatabaseSync) {
 
   if (ventureCount.count === 0) {
     const stmt = db.prepare(`
-      INSERT INTO ventures (slug, name, status_label, tagline, description, tags, is_primary, display_order, seo_title, seo_description, updated_at)
+      INSERT OR IGNORE INTO ventures (slug, name, status_label, tagline, description, tags, is_primary, display_order, seo_title, seo_description, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     VENTURES.forEach((v, idx) => {
@@ -220,7 +221,7 @@ function seedInitialData(db: DatabaseSync) {
 
   if (insightCount.count === 0) {
     const stmt = db.prepare(`
-      INSERT INTO insights (slug, title, category, tags, excerpt, content, read_time, published_label, status, seo_title, seo_description, updated_at)
+      INSERT OR IGNORE INTO insights (slug, title, category, tags, excerpt, content, read_time, published_label, status, seo_title, seo_description, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)
     `);
     INSIGHT_ARTICLES.forEach((a) => {
