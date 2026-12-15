@@ -51,7 +51,7 @@ export function AboutSection({
             transition={{ duration: 0.85, ease: SMOOTH_EASE }}
             className="lg:col-span-5 flex justify-center"
           >
-            <div className="relative w-full max-w-[290px] sm:max-w-[350px] lg:max-w-[390px]">
+            <div className="relative w-full max-w-[190px] sm:max-w-[215px] lg:max-w-[235px]">
               {editable && (
                 <AdminQuickEdit
                   title="About Portrait"
@@ -71,7 +71,7 @@ export function AboutSection({
                 <img
                   src={aboutImage}
                   alt="Winnerjit Singh Rathor Portrait"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-contain block"
                 />
                 <div className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-[#4169E1] to-[#F97316]" />
               </div>
