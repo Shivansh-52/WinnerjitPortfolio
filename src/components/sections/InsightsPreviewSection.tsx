@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Clock, Pencil } from "lucide-react";
 import { INSIGHT_ARTICLES } from "@/data/portfolio";
+import type { InsightRecord } from "@/lib/cms";
 import { AdminQuickEdit } from "@/components/admin/AdminQuickEdit";
 
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -15,14 +16,40 @@ const INSIGHT_IMAGES: Record<string, string> = {
   "what-founders-shouldnt-build-first": "/images/insights/startup-advisory.jpg",
 };
 
+function getCategoryFallbackImage(category: string): string {
+  const lower = category.toLowerCase();
+  if (lower.includes("ai")) return "/images/insights/ai-strategy.jpg";
+  if (lower.includes("security") || lower.includes("drupal") || lower.includes("automation")) {
+    return "/images/insights/autonomous-agents.jpg";
+  }
+  return "/images/insights/startup-advisory.jpg";
+}
+
 export function InsightsPreviewSection({
   settings = {},
   editable = false,
+  articles,
 }: {
   settings?: Record<string, string>;
   editable?: boolean;
+  articles?: InsightRecord[];
 }) {
-  const featured = INSIGHT_ARTICLES.slice(0, 3);
+  const items =
+    articles && articles.length > 0
+      ? articles.slice(0, 3).map((a) => ({
+          slug: a.slug,
+          category: a.category,
+          title: a.title,
+          excerpt: a.excerpt,
+          publishedLabel: a.published_label || a.source_name || a.category,
+          readTime: a.read_time || "4 min read",
+          featuredImage: a.featured_image,
+        }))
+      : INSIGHT_ARTICLES.slice(0, 3).map((a) => ({
+          ...a,
+          featuredImage: "",
+        }));
+
   const subtitle =
     settings.insights_subtitle ||
     "Thoughts on AI, business transformation, startup strategy, product innovation, and intelligent automation.";
@@ -77,8 +104,11 @@ export function InsightsPreviewSection({
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featured.map((article, idx) => {
-            const coverImg = INSIGHT_IMAGES[article.slug];
+          {items.map((article, idx) => {
+            const coverImg =
+              article.featuredImage ||
+              INSIGHT_IMAGES[article.slug] ||
+              getCategoryFallbackImage(article.category);
             return (
               <motion.div
                 key={article.slug}
@@ -97,14 +127,12 @@ export function InsightsPreviewSection({
                 >
                   <div>
                     <div className="relative h-44 bg-midnight-navy overflow-hidden">
-                      {coverImg && (
-                        <img
-                          src={coverImg}
-                          alt={article.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      )}
+                      <img
+                        src={coverImg}
+                        alt={article.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                       <div className="absolute inset-0 bg-gradient-to-t from-midnight-navy/40 via-transparent to-transparent" />
                       <span className="absolute top-3.5 left-3.5 rounded-full bg-[#0052FF] px-3.5 py-1 text-xs font-semibold text-pure-white shadow-sm">
                         {article.category}

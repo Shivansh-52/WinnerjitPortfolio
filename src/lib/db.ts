@@ -121,6 +121,8 @@ function initSchema(db: DatabaseSync) {
       social_title TEXT DEFAULT '',
       social_description TEXT DEFAULT '',
       noindex INTEGER NOT NULL DEFAULT 0,
+      source_name TEXT DEFAULT '',
+      source_url TEXT DEFAULT '',
       updated_at TEXT NOT NULL
     );
 
@@ -144,6 +146,14 @@ function initSchema(db: DatabaseSync) {
       created_at TEXT NOT NULL
     );
   `);
+
+  // Safe migration for existing databases
+  try {
+    db.exec("ALTER TABLE insights ADD COLUMN source_name TEXT DEFAULT ''");
+  } catch {}
+  try {
+    db.exec("ALTER TABLE insights ADD COLUMN source_url TEXT DEFAULT ''");
+  } catch {}
 }
 
 function seedInitialData(db: DatabaseSync) {

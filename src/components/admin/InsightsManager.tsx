@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Eye, EyeOff, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, Plus, RotateCw, Trash2 } from "lucide-react";
 import type { InsightRecord } from "@/lib/cms";
 
 export function InsightsManager({
@@ -14,6 +14,8 @@ export function InsightsManager({
   const router = useRouter();
   const [articles, setArticles] = useState<InsightRecord[]>(initialInsights);
   const [showNew, setShowNew] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [syncMsg, setSyncMsg] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("AI & Technology");
   const [excerpt, setExcerpt] = useState("");
@@ -22,6 +24,29 @@ export function InsightsManager({
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
   const [status, setStatus] = useState<"published" | "draft">("published");
+
+  const handleSyncNews = async () => {
+    setSyncing(true);
+    setSyncMsg(null);
+    try {
+      const res = await fetch("/api/admin/insights/sync", { method: "POST" });
+      const data = await res.json();
+      if (res.ok) {
+        setSyncMsg(
+          `Checked ${data.checkedFeeds} feeds and added ${data.added} new AI / Drupal / WordPress / Security posts.`
+        );
+        const fresh = await fetch("/api/admin/insights").then((r) => r.json());
+        if (fresh.insights) setArticles(fresh.insights);
+        router.refresh();
+      } else {
+        setSyncMsg("Failed to sync news feeds.");
+      }
+    } catch {
+      setSyncMsg("Network error while syncing feeds.");
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,19 +108,36 @@ export function InsightsManager({
             Insights &amp; Articles Management
           </h1>
           <p className="text-sm text-slate-grey">
-            Publish SEO-optimized articles on AI strategy, automation, and
-            product innovation.
+            Auto-sync AI, Drupal, WordPress &amp; Security news or publish your
+            own custom articles.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowNew((p) => !p)}
-          className="inline-flex items-center gap-2 rounded-xl bg-royal-blue px-4 py-2.5 text-sm font-semibold text-white cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          New Article
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            disabled={syncing}
+            onClick={handleSyncNews}
+            className="inline-flex items-center gap-2 rounded-xl border border-royal-blue/30 bg-pure-white px-4 py-2.5 text-sm font-semibold text-royal-blue hover:bg-ice-white disabled:opacity-60 cursor-pointer"
+          >
+            <RotateCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
+            {syncing ? "Syncing News..." : "Sync AI & Tech News"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowNew((p) => !p)}
+            className="inline-flex items-center gap-2 rounded-xl bg-royal-blue px-4 py-2.5 text-sm font-semibold text-white cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            New Custom Post
+          </button>
+        </div>
       </div>
+
+      {syncMsg && (
+        <div className="rounded-xl bg-royal-blue/10 border border-royal-blue/20 px-4 py-3 text-sm font-medium text-royal-blue">
+          {syncMsg}
+        </div>
+      )}
 
       {showNew && (
         <form
@@ -103,7 +145,7 @@ export function InsightsManager({
           className="rounded-2xl bg-pure-white border border-royal-blue/30 p-6 shadow-soft space-y-4"
         >
           <h2 className="font-display text-lg font-bold text-midnight-navy">
-            Create Article
+            Create Custom Article
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <input
@@ -210,6 +252,11 @@ export function InsightsManager({
                 >
                   {article.status}
                 </span>
+                {article.source_name && (
+                  <span className="rounded-full bg-ice-white px-2.5 py-0.5 text-[11px] font-semibold text-royal-blue">
+                    {article.source_name}
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slate-grey mt-1">
                 {article.category} &middot; /insights/{article.slug}

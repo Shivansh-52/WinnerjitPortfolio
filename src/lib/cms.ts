@@ -77,6 +77,8 @@ export interface InsightRecord {
   social_title: string;
   social_description: string;
   noindex: boolean;
+  source_name: string;
+  source_url: string;
   updated_at: string;
 }
 
@@ -229,6 +231,8 @@ function mapInsightRow(r: Record<string, unknown>): InsightRecord {
     social_title: String(r.social_title || ""),
     social_description: String(r.social_description || ""),
     noindex: Boolean(r.noindex),
+    source_name: String(r.source_name || ""),
+    source_url: String(r.source_url || ""),
     updated_at: String(r.updated_at || ""),
   };
 }

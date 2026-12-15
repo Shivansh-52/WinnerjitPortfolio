@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
-import { getPublishedInsights } from "@/lib/cms";
+import { getPublishedInsights, getSiteSettings } from "@/lib/cms";
+import { syncAiAndTechNews } from "@/lib/newsSync";
 import { InsightsCatalog } from "@/components/InsightsCatalog";
 
 export const dynamic = "force-dynamic";
@@ -8,11 +9,21 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Insights & Perspectives | Winnerjit Singh Rathor",
   description:
-    "Articles and perspectives on AI strategy, intelligent automation, business transformation, startup advisory, and product innovation.",
+    "Articles and curated AI, Drupal, WordPress, and Security perspectives by Winnerjit Singh Rathor.",
   alternates: { canonical: "/insights" },
 };
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const settings = getSiteSettings();
+  const lastSync = settings.last_news_sync
+    ? new Date(settings.last_news_sync).getTime()
+    : 0;
+  const oneDayMs = 1000 * 60 * 60 * 24;
+
+  if (!lastSync || Date.now() - lastSync > oneDayMs) {
+    await syncAiAndTechNews().catch(() => {});
+  }
+
   const articles = getPublishedInsights();
 
   return (
@@ -31,8 +42,8 @@ export default function InsightsPage() {
             <span className="text-[#4169E1]">Perspectives</span>
           </h1>
           <p className="text-base text-slate-grey">
-            Practical perspectives on AI strategy, business transformation,
-            startup advisory, product innovation, and intelligent automation.
+            Original articles and curated updates across AI, Drupal, WordPress,
+            security, business transformation, and product innovation.
           </p>
         </div>
 

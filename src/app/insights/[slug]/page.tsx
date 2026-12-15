@@ -129,6 +129,19 @@ export default async function InsightDetailPage({
           {article.content.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}
+          {article.source_url && (
+            <div className="pt-4 border-t border-slate-100 text-sm text-slate-grey">
+              Curated from{" "}
+              <a
+                href={article.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-royal-blue hover:underline"
+              >
+                {article.source_name || article.source_url} &rarr;
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 rounded-2xl bg-ice-white border border-royal-blue/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

@@ -6,12 +6,13 @@ import { HowIWorkSection } from "@/components/sections/HowIWorkSection";
 import { VenturesSection } from "@/components/sections/VenturesSection";
 import { InsightsPreviewSection } from "@/components/sections/InsightsPreviewSection";
 import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
-import { getSiteSettings } from "@/lib/cms";
+import { getPublishedInsights, getSiteSettings } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const settings = getSiteSettings();
+  const latestInsights = getPublishedInsights();
 
   return (
     <>
@@ -20,7 +21,7 @@ export default function HomePage() {
       <ExpertiseSection settings={settings} />
       <HowIWorkSection settings={settings} />
       <VenturesSection settings={settings} featuredOnly />
-      <InsightsPreviewSection settings={settings} />
+      <InsightsPreviewSection settings={settings} articles={latestInsights} />
       <ClosingCtaSection settings={settings} />
     </>
   );
