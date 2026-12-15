@@ -40,7 +40,7 @@ export function InsightsPreviewSection({
           <div className="inline-flex items-center gap-3">
             <span className="h-[2px] w-8 bg-[#4169E1] rounded-full" />
             <span className="text-xs font-bold tracking-[0.24em] text-[#4169E1] uppercase">
-              Insights
+              Latest Insights
             </span>
             <span className="h-[2px] w-8 bg-[#4169E1] rounded-full" />
           </div>
@@ -138,6 +138,16 @@ export function InsightsPreviewSection({
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/insights"
+            className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#4169E1] border-b-2 border-[#4169E1]/40 hover:border-[#4169E1] pb-1 transition-colors"
+          >
+            View All Insights
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

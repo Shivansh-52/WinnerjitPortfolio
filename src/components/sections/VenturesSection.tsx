@@ -43,12 +43,15 @@ function getVentureIcon(id: string) {
 export function VenturesSection({
   settings = {},
   editable = false,
+  featuredOnly = false,
 }: {
   settings?: Record<string, string>;
   editable?: boolean;
+  featuredOnly?: boolean;
 }) {
   const primary = VENTURES.find((v) => v.isPrimary);
-  const initiatives = VENTURES.filter((v) => !v.isPrimary);
+  const allInitiatives = VENTURES.filter((v) => !v.isPrimary);
+  const initiatives = featuredOnly ? allInitiatives.slice(0, 2) : allInitiatives;
   const subtitle =
     settings.ventures_subtitle ||
     "Implementation, product development, and exploratory AI initiatives led through Waho Innovations.";
@@ -71,8 +74,10 @@ export function VenturesSection({
             <span className="h-[2px] w-8 bg-[#4169E1] rounded-full" />
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-midnight-navy">
-            Ventures &amp; Innovation{" "}
-            <span className="text-[#4169E1]">Ecosystem</span>
+            {featuredOnly ? "Featured " : "Ventures & Innovation "}
+            <span className="text-[#4169E1]">
+              {featuredOnly ? "Ventures" : "Ecosystem"}
+            </span>
           </h2>
           <p className="text-base text-slate-grey">{subtitle}</p>
           {editable && (
@@ -164,7 +169,13 @@ export function VenturesSection({
         )}
 
         {/* Initiative Cards Styled Like Reference Mockup */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          className={`grid grid-cols-1 gap-6 ${
+            featuredOnly
+              ? "sm:grid-cols-2"
+              : "sm:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           {initiatives.map((item, idx) => {
             const isExploring = item.status === "Exploring Initiative";
             const bannerImg = VENTURE_BANNERS[item.id];
@@ -257,21 +268,33 @@ export function VenturesSection({
           })}
         </div>
 
-        <div className="mt-10 rounded-2xl bg-ice-white/80 border border-slate-200/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="text-sm font-semibold text-midnight-navy">
-            Additional Initiative Focus Areas:
+        {featuredOnly ? (
+          <div className="mt-10 text-center">
+            <Link
+              href="/ventures"
+              className="inline-flex items-center gap-2 font-display text-sm font-bold text-[#4169E1] border-b-2 border-[#4169E1]/40 hover:border-[#4169E1] pb-1 transition-colors"
+            >
+              View All Ventures
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {INITIATIVE_AREAS.map((area) => (
-              <span
-                key={area}
-                className="rounded-full bg-pure-white border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-midnight-navy"
-              >
-                {area}
-              </span>
-            ))}
+        ) : (
+          <div className="mt-10 rounded-2xl bg-ice-white/80 border border-slate-200/70 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="text-sm font-semibold text-midnight-navy">
+              Additional Initiative Focus Areas:
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {INITIATIVE_AREAS.map((area) => (
+                <span
+                  key={area}
+                  className="rounded-full bg-pure-white border border-slate-200 px-3.5 py-1.5 text-xs font-medium text-midnight-navy"
+                >
+                  {area}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

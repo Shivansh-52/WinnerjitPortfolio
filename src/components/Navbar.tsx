@@ -55,13 +55,16 @@ export function Navbar() {
     { key: "home", label: "Home", href: "/#home" },
     { key: "about", label: "About", href: "/#about" },
     { key: "expertise", label: "Expertise", href: "/#expertise" },
-    { key: "ventures", label: "Ventures", href: "/#ventures" },
-    { key: "insights", label: "Insights", href: "/#insights" },
+    { key: "experience", label: "Experience", href: "/experience" },
+    { key: "ventures", label: "Ventures", href: "/ventures" },
+    { key: "insights", label: "Insights", href: "/insights" },
     { key: "contact", label: "Contact", href: "/contact" },
   ];
 
   const getIsActive = (key: string) => {
     if (pathname === "/contact") return key === "contact";
+    if (pathname.startsWith("/experience")) return key === "experience";
+    if (pathname.startsWith("/ventures")) return key === "ventures";
     if (pathname.startsWith("/insights")) return key === "insights";
     if (pathname === "/") return activeSection === key;
     return false;

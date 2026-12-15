@@ -4,7 +4,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ExpertiseSection } from "@/components/sections/ExpertiseSection";
 import { HowIWorkSection } from "@/components/sections/HowIWorkSection";
 import { VenturesSection } from "@/components/sections/VenturesSection";
-import { ExperienceEducationSection } from "@/components/sections/ExperienceEducationSection";
 import { InsightsPreviewSection } from "@/components/sections/InsightsPreviewSection";
 import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 import { getSiteSettings } from "@/lib/cms";
@@ -20,8 +19,7 @@ export default function HomePage() {
       <AboutSection settings={settings} />
       <ExpertiseSection settings={settings} />
       <HowIWorkSection settings={settings} />
-      <VenturesSection settings={settings} />
-      <ExperienceEducationSection settings={settings} />
+      <VenturesSection settings={settings} featuredOnly />
       <InsightsPreviewSection settings={settings} />
       <ClosingCtaSection settings={settings} />
     </>
